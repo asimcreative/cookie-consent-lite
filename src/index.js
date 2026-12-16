@@ -14,6 +14,8 @@ const DEFAULTS = {
   translations: null,
   policyUrl: '',
   autoShow: true,
+  openSelector: '[data-ccl-open]',
+  reloadOnRevoke: false,
   injectStyles: true,
   nonce: '',
   root: null,
@@ -180,6 +182,9 @@ export function createConsent(options) {
         }
       });
       emit('change', get(), changed);
+      // Scripts that already ran cannot be unloaded; a reload is the only
+      // way to be sure a revoked category stops working on this page.
+      if (cfg.reloadOnRevoke && changed.some((c) => !c.granted)) window.location.reload();
     }
     return get();
   }
@@ -345,7 +350,57 @@ export function createConsent(options) {
     if (ui) ui.banner.hidden = true;
   }
 
+  // Forget the stored choice and ask again.
+  function reset() {
+    clearConsent(store);
+    record = null;
+    date = null;
+    show();
+  }
+
+  // Rebuild the UI in another language, keeping what is open.
+  function setLanguage(next) {
+    lang = next;
+    rebuild();
+  }
+
+  function setTheme(theme) {
+    cfg.theme = theme;
+    if (ui) ui.root.setAttribute('data-theme', theme);
+  }
+
+  function rebuild() {
+    if (!ui) return;
+    const bannerOpen = !ui.banner.hidden;
+    const prefsOpen = !ui.overlay.hidden;
+    const choices = prefsOpen ? readSwitches() : null;
+    const focus = returnFocus;
+    ui.root.remove();
+    ui = null;
+    build();
+    if (bannerOpen) show();
+    if (prefsOpen) {
+      showPreferences();
+      returnFocus = focus;
+      switches().forEach((input) => {
+        const key = input.getAttribute('data-category');
+        if (!cats[key].required) input.checked = choices[key];
+      });
+    }
+  }
+
+  // Any element matching openSelector (default [data-ccl-open]) reopens the
+  // preferences, e.g. a "Cookie settings" link in the footer.
+  function onClick(e) {
+    const link = cfg.openSelector && e.target.closest && e.target.closest(cfg.openSelector);
+    if (!link) return;
+    e.preventDefault();
+    showPreferences();
+  }
+  document.addEventListener('click', onClick);
+
   function destroy() {
+    document.removeEventListener('click', onClick);
     document.documentElement.classList.remove('ccl-lock');
     if (ui) ui.root.remove();
     ui = null;
@@ -369,6 +424,9 @@ export function createConsent(options) {
     allowed,
     hasConsent: () => !!record,
     on,
+    reset,
+    setLanguage,
+    setTheme,
     activate: apply,
     destroy,
   };
