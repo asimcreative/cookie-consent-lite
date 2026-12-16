@@ -79,7 +79,7 @@ export function createConsent(options) {
   let ui = null;
   let returnFocus = null;
   // Choices from an older consent version, used to pre-fill the switches.
-  const earlier = readConsent(store);
+  let earlier = readConsent(store);
 
   // Only a record with the current version counts as consent.
   function load() {
@@ -152,7 +152,7 @@ export function createConsent(options) {
 
   // Enable blocked scripts and run onAccept hooks for allowed categories.
   function apply() {
-    activate(allowed, cfg.root || document);
+    activate(allowed);
     Object.keys(cats).forEach((key) => {
       if (allowed(key) && !accepted[key]) {
         accepted[key] = true;
@@ -353,7 +353,7 @@ export function createConsent(options) {
   // Forget the stored choice and ask again.
   function reset() {
     clearConsent(store);
-    record = null;
+    record = earlier = null;
     date = null;
     show();
   }
