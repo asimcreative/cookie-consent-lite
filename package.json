@@ -1,0 +1,34 @@
+{
+  "name": "@asimcreative/cookie-consent-lite",
+  "version": "1.0.0",
+  "description": "Lightweight, dependency-free GDPR-style cookie consent banner and preferences dialog: categories, versioned consent in a first-party cookie or localStorage, script blocking until consent, events, i18n (English and Urdu) and full keyboard and screen reader support.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "cookie consent",
+    "cookie banner",
+    "gdpr",
+    "eprivacy",
+    "consent management",
+    "script blocking",
+    "vanilla js",
+    "no dependencies",
+    "accessible",
+    "urdu"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/cookie-consent-lite/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asimcreative/cookie-consent-lite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/cookie-consent-lite/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
