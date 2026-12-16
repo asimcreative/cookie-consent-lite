@@ -9,7 +9,8 @@
 // The browser ignores type="text/plain", so nothing runs or loads until
 // activate() swaps in a real element once every listed category is allowed.
 
-const SKIP = { type: 1, 'data-consent': 1, 'data-type': 1 };
+// The blocking markers are not copied. The nonce is copied separately below.
+const SKIP = { type: 1, 'data-consent': 1, 'data-type': 1, 'data-consent-enabled': 1, nonce: 1 };
 
 function categoriesOf(node) {
   return (node.getAttribute('data-consent') || '').split(/[\s,]+/).filter(Boolean);
@@ -20,6 +21,11 @@ function enableScript(node) {
   for (const attr of Array.from(node.attributes)) {
     if (!SKIP[attr.name]) script.setAttribute(attr.name, attr.value);
   }
+  // Under a Content Security Policy, browsers hide the nonce once the page has
+  // loaded: getAttribute('nonce') returns "" and only the nonce property keeps
+  // the value. Copy the property so the new script still passes the CSP.
+  const nonce = node.nonce || node.getAttribute('nonce');
+  if (nonce) script.nonce = nonce;
   // data-type="module" turns into a module script; default is a classic one.
   const type = node.getAttribute('data-type');
   if (type) script.type = type;
