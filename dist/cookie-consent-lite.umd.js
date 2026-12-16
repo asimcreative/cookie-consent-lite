@@ -1,4 +1,4 @@
-/*! cookie-consent-lite v1.0.0 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
+/*! cookie-consent-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
 (function (root, factory) {
   if (typeof exports === 'object' && typeof module !== 'undefined') module.exports = factory();
   else if (typeof define === 'function' && define.amd) define(factory);
@@ -200,7 +200,7 @@ html.ccl-lock{overflow:hidden}
   }
 
   // src/scripts.js
-  var SKIP = { type: 1, "data-consent": 1, "data-type": 1 };
+  var SKIP = { type: 1, "data-consent": 1, "data-type": 1, "data-consent-enabled": 1, nonce: 1 };
   function categoriesOf(node) {
     return (node.getAttribute("data-consent") || "").split(/[\s,]+/).filter(Boolean);
   }
@@ -209,6 +209,8 @@ html.ccl-lock{overflow:hidden}
     for (const attr of Array.from(node.attributes)) {
       if (!SKIP[attr.name]) script.setAttribute(attr.name, attr.value);
     }
+    const nonce = node.nonce || node.getAttribute("nonce");
+    if (nonce) script.nonce = nonce;
     const type = node.getAttribute("data-type");
     if (type) script.type = type;
     if (script.src && !node.hasAttribute("async")) script.async = false;
