@@ -24,6 +24,7 @@ const DEFAULTS = {
 
 const DEFAULT_CATEGORIES = { necessary: {}, analytics: {}, marketing: {} };
 const POSITIONS = ['bottom', 'top', 'bottom-left', 'bottom-right'];
+const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])';
 
 let count = 0;
 
@@ -74,6 +75,9 @@ export function createConsent(options) {
   let date = null;
   let record = load();
   let ui = null;
+  let returnFocus = null;
+  // Choices from an older consent version, used to pre-fill the switches.
+  const earlier = readConsent(store);
 
   // Only a record with the current version counts as consent.
   function load() {
@@ -161,6 +165,7 @@ export function createConsent(options) {
     date = new Date().toISOString();
     writeConsent(store, { version: cfg.version, date, categories: record });
     hide();
+    hidePreferences();
     apply();
     const changed = Object.keys(record)
       .filter((key) => !previous || previous[key] !== record[key])
@@ -213,16 +218,123 @@ export function createConsent(options) {
       h('div', { class: 'ccl-text' }, [h('h2', { class: 'ccl-title', id: prefix + '-title', text: t('title') }), desc]),
       h('div', { class: 'ccl-actions' }, [
         button('rejectAll', rejectAll, true),
+        button('preferences', () => showPreferences()),
         button('acceptAll', acceptAll, true),
       ]),
     ]);
 
-    const root = h('div', { class: 'ccl', 'data-theme': cfg.theme, lang, dir: direction() }, [banner]);
+    const modal = h('div', {
+      class: 'ccl-modal',
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': prefix + '-ptitle',
+      'aria-describedby': prefix + '-pdesc',
+      tabindex: '-1',
+      onkeydown: trap,
+    }, [
+      h('div', { class: 'ccl-modal-head' }, [
+        h('h2', { class: 'ccl-title', id: prefix + '-ptitle', text: t('prefsTitle') }),
+        h('button', { type: 'button', class: 'ccl-x', 'aria-label': t('close'), text: '\u00d7', onclick: () => hidePreferences() }),
+      ]),
+      h('p', { id: prefix + '-pdesc', text: t('prefsDescription') }),
+      h('ul', { class: 'ccl-cats' }, Object.keys(cats).map(categoryRow)),
+      h('div', { class: 'ccl-actions' }, [
+        button('rejectAll', rejectAll, true),
+        button('save', () => save(readSwitches())),
+        button('acceptAll', acceptAll, true),
+      ]),
+    ]);
+    const overlay = h('div', {
+      class: 'ccl-overlay',
+      hidden: true,
+      onclick: (e) => { if (e.target === overlay) hidePreferences(); },
+    }, [modal]);
+
+    const root = h('div', { class: 'ccl', 'data-theme': cfg.theme, lang, dir: direction() }, [banner, overlay]);
     // First in <body> so keyboard and screen reader users meet it early.
     const parent = cfg.root || document.body;
     parent.insertBefore(root, parent.firstChild);
-    ui = { root, banner };
+    ui = { root, banner, overlay, modal };
     return ui;
+  }
+
+  function categoryRow(key) {
+    const id = prefix + '-' + key;
+    const required = cats[key].required;
+    return h('li', { class: 'ccl-cat' }, [
+      h('div', { class: 'ccl-cat-head' }, [
+        h('label', { for: id, text: catText(key, 'label') }),
+        required ? h('span', { class: 'ccl-always', 'aria-hidden': 'true', text: t('alwaysOn') }) : null,
+        h('input', {
+          type: 'checkbox',
+          role: 'switch',
+          class: 'ccl-switch',
+          id,
+          'data-category': key,
+          'aria-describedby': id + '-desc',
+          disabled: required,
+        }),
+      ]),
+      h('p', { id: id + '-desc', text: catText(key, 'description') }),
+    ]);
+  }
+
+  function switches() {
+    return ui ? Array.from(ui.modal.querySelectorAll('.ccl-switch')) : [];
+  }
+
+  function readSwitches() {
+    const choices = {};
+    switches().forEach((input) => { choices[input.getAttribute('data-category')] = input.checked; });
+    return choices;
+  }
+
+  // Keep Tab inside the dialog and close it with Escape.
+  function trap(e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      hidePreferences();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const items = Array.from(ui.modal.querySelectorAll(FOCUSABLE)).filter((n) => !n.disabled);
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || active === ui.modal)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  // Switches start from the saved choice, then an older saved choice, then
+  // each category's `enabled` default (off unless you say otherwise).
+  function showPreferences() {
+    const { overlay, modal } = build();
+    const base = record || (earlier && earlier.categories) || {};
+    switches().forEach((input) => {
+      const key = input.getAttribute('data-category');
+      input.checked = cats[key].required || (key in base ? base[key] === true : cats[key].enabled === true);
+    });
+    if (overlay.hidden) returnFocus = document.activeElement;
+    overlay.hidden = false;
+    document.documentElement.classList.add('ccl-lock');
+    modal.focus();
+  }
+
+  function hidePreferences() {
+    if (!ui || ui.overlay.hidden) return;
+    ui.overlay.hidden = true;
+    document.documentElement.classList.remove('ccl-lock');
+    const target = returnFocus;
+    returnFocus = null;
+    // Go back to whatever opened the dialog, unless it was the banner and
+    // the banner is gone now (consent was just saved).
+    if (target && target.isConnected && !(ui.banner.contains(target) && ui.banner.hidden)) target.focus();
+    else if (!ui.banner.hidden) ui.banner.querySelector('[data-ccl="preferences"]').focus();
   }
 
   function show() {
@@ -234,6 +346,7 @@ export function createConsent(options) {
   }
 
   function destroy() {
+    document.documentElement.classList.remove('ccl-lock');
     if (ui) ui.root.remove();
     ui = null;
   }
@@ -247,6 +360,8 @@ export function createConsent(options) {
   return {
     show,
     hide,
+    showPreferences,
+    hidePreferences,
     acceptAll,
     rejectAll,
     save,
