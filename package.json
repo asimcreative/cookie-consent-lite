@@ -3,7 +3,29 @@
   "version": "1.0.0",
   "description": "Lightweight, dependency-free GDPR-style cookie consent banner and preferences dialog: categories, versioned consent in a first-party cookie or localStorage, script blocking until consent, events, i18n (English and Urdu) and full keyboard and screen reader support.",
   "type": "module",
+  "main": "dist/cookie-consent-lite.umd.js",
+  "module": "dist/cookie-consent-lite.mjs",
+  "unpkg": "dist/cookie-consent-lite.min.js",
+  "jsdelivr": "dist/cookie-consent-lite.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/cookie-consent-lite.mjs",
+      "require": "./dist/cookie-consent-lite.umd.js"
+    },
+    "./css": "./dist/cookie-consent-lite.css",
+    "./locales/ur.json": "./locales/ur.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "locales",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
+    "build": "node scripts/build.js",
     "test": "node --test test/*.test.js"
   },
   "keywords": [
@@ -30,5 +52,12 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "jsdom": "^26.1.0"
   }
 }
