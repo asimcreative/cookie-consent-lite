@@ -7,8 +7,10 @@
   "module": "dist/cookie-consent-lite.mjs",
   "unpkg": "dist/cookie-consent-lite.min.js",
   "jsdelivr": "dist/cookie-consent-lite.min.js",
+  "types": "types/index.d.ts",
   "exports": {
     ".": {
+      "types": "./types/index.d.ts",
       "import": "./dist/cookie-consent-lite.mjs",
       "require": "./dist/cookie-consent-lite.umd.js"
     },
@@ -19,6 +21,7 @@
   "files": [
     "dist",
     "src",
+    "types",
     "locales",
     "README.md",
     "LICENSE"
