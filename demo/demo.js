@@ -80,7 +80,7 @@
   $('#reset').addEventListener('click', reset);
   $('#hero-reset').addEventListener('click', reset);
 
-  // The Urdu strings live in locales/ur.json, the same file the npm package
+  // The Urdu strings live in locales/ur.json, the same file the package
   // ships. fetch() needs http(s), so on file:// the option is disabled.
   fetch('locales/ur.json')
     .then(function (r) { return r.json(); })

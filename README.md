@@ -2,7 +2,6 @@
 
 A lightweight, dependency-free cookie consent banner and preferences dialog. Visitors choose categories (necessary, analytics, marketing or your own), the choice is stored with a version in a first-party cookie or localStorage, and scripts and embeds stay blocked until the right category is allowed. Accessible, themable, translatable (English and Urdu included) and under 7 kB min+gzip.
 
-[![npm](https://img.shields.io/npm/v/@asimcreative/cookie-consent-lite.svg)](https://www.npmjs.com/package/@asimcreative/cookie-consent-lite)
 [![size](https://img.shields.io/badge/min%2Bgzip-under%207%20kB-00a67d.svg)](#size)
 [![dependencies](https://img.shields.io/badge/dependencies-0-00a67d.svg)](package.json)
 [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts)
@@ -15,7 +14,7 @@ A lightweight, dependency-free cookie consent banner and preferences dialog. Vis
 ```html
 <script type="text/plain" data-consent="analytics" src="https://example.com/analytics.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/@asimcreative/cookie-consent-lite@1/dist/cookie-consent-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.1/dist/cookie-consent-lite.min.js"></script>
 <script>
   CookieConsentLite.init({ policyUrl: '/privacy' });
 </script>
@@ -40,8 +39,10 @@ A lightweight, dependency-free cookie consent banner and preferences dialog. Vis
 ## Install
 
 ```bash
-npm install @asimcreative/cookie-consent-lite
+npm install github:asimcreative/cookie-consent-lite
 ```
+
+Not on npm yet, so npm installs it straight from GitHub.
 
 ```js
 import { createConsent } from '@asimcreative/cookie-consent-lite';
@@ -54,7 +55,7 @@ const consent = createConsent({ policyUrl: '/privacy' });
 ### Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@asimcreative/cookie-consent-lite@1/dist/cookie-consent-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.1/dist/cookie-consent-lite.min.js"></script>
 <script>
   const consent = CookieConsentLite.init({ policyUrl: '/privacy' });
 </script>

@@ -1,6 +1,6 @@
 {
   "name": "@asimcreative/cookie-consent-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lightweight, dependency-free GDPR-style cookie consent banner and preferences dialog: categories, versioned consent in a first-party cookie or localStorage, script blocking until consent, events, i18n (English and Urdu) and full keyboard and screen reader support.",
   "type": "module",
   "main": "dist/cookie-consent-lite.umd.js",

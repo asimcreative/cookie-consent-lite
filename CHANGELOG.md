@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Fixed
+
+- Scripts re-enabled after consent now keep their Content Security Policy nonce. Browsers hide the `nonce` attribute once the page has loaded, so the nonce was copied as an empty string and the re-enabled script was blocked by a nonce-based CSP. The nonce is now read from the `nonce` property, with the attribute as a fallback.
+
+### Changed
+
+- The README and demo page now install from GitHub (`npm install github:asimcreative/cookie-consent-lite`) because the package is not on npm yet. The npm badge and npm links are gone, and the CDN snippet now points to the file in this repository through jsDelivr's GitHub endpoint.
+- Tests cover the nonce fix and check that other script attributes (`id`, `class`, `async`, `crossorigin`, `integrity`, `referrerpolicy`, `nomodule`, custom `data-*`) are kept while the blocking markers are dropped.
+
 ## 1.0.0 - 2026-12-16
 
 First release.
