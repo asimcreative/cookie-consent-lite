@@ -1,10 +1,16 @@
-# cookie-consent-lite
+# cookie-consent-lite: free cookie consent banner in vanilla JavaScript
 
-A lightweight, dependency-free cookie consent banner and preferences dialog. Visitors choose categories (necessary, analytics, marketing or your own), the choice is stored with a version in a first-party cookie or localStorage, and scripts and embeds stay blocked until the right category is allowed. Accessible, themable, translatable (English and Urdu included) and under 7 kB min+gzip.
+cookie-consent-lite is a free, open-source cookie consent banner and preferences dialog for websites that blocks analytics and marketing scripts until visitors say yes. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev), has no dependencies and works with npm, a CDN script tag or plain HTML.
+
+Visitors choose categories (necessary, analytics, marketing or your own), the choice is stored with a version in a first-party cookie or localStorage, and scripts and embeds stay blocked until the right category is allowed. Accessible, themable, translatable (English and Urdu included) and under 7 kB min+gzip.
 
 [![CI](https://github.com/asimcreative/cookie-consent-lite/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/cookie-consent-lite/actions/workflows/ci.yml) [![size](https://img.shields.io/badge/min%2Bgzip-under%207%20kB-00a67d.svg)](#size) [![dependencies](https://img.shields.io/badge/dependencies-0-00a67d.svg)](package.json) [![types](https://img.shields.io/badge/types-included-3178c6.svg)](types/index.d.ts) [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Live demo:** https://asimcreative.github.io/cookie-consent-lite/
+
+**Install:** `npm install github:asimcreative/cookie-consent-lite`
+
+[![cookie-consent-lite demo page with the cookie consent banner showing Reject all, Preferences and Accept all buttons](docs/screenshot.webp)](https://asimcreative.github.io/cookie-consent-lite/)
 
 > **This is a tool, not legal advice.** It helps you ask for and respect consent, but whether your site complies with the GDPR, the ePrivacy Directive, the UK GDPR, CCPA/CPRA or any other law depends on what you collect, the text you show, your privacy policy and how you configure third-party services. Check with a qualified lawyer or your data protection officer.
 
@@ -276,6 +282,32 @@ Source is in `src/` as plain ES modules. `dist/` is committed so the demo page a
 ## Contributing
 
 Issues and pull requests are welcome, especially new translations in `locales/`. Please keep it small and dependency-free, add a test for any behaviour change and run `npm test` and `npm run build`. For larger changes, open an issue first.
+
+## FAQ
+
+### Is cookie-consent-lite free?
+
+Yes. It is open source under the MIT licence, so you can use it on personal and commercial sites for free.
+
+### Can it block Google Analytics until the visitor consents?
+
+Yes. Give the analytics script `type="text/plain"` and `data-consent="analytics"` and it only runs after the analytics category is allowed. The `onConsent` callback can also send Google Consent Mode updates (see the [example](#google-consent-mode-example)).
+
+### Does it make my website GDPR compliant?
+
+No library can do that on its own. It helps you ask for and respect consent, but compliance also depends on what you collect, the text you show and your privacy policy, so check with a qualified lawyer.
+
+### How big is it, and does it need jQuery or other libraries?
+
+It has no dependencies. The minified build, with styles and English text included, is under 7 kB min+gzip, and a test fails if a build goes over that budget.
+
+### Where is the visitor's choice stored?
+
+In a first-party cookie (default name `ccl_consent`, kept for 182 days), in localStorage or in both, together with a version number. Nothing is sent to any server.
+
+### Can I translate the banner, for example into Urdu?
+
+Yes. English is built in, Urdu ships in `locales/ur.json` and switches the layout to right to left, and you can pass your own strings for any other language.
 
 ## License
 
