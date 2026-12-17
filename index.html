@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cookie-consent-lite: lightweight GDPR-style cookie consent banner in vanilla JavaScript</title>
-  <meta name="description" content="A dependency-free cookie consent banner and preferences dialog under 7 kB gzip: categories, versioned consent in a first-party cookie, script blocking until consent, events, English and Urdu, fully accessible.">
+  <title>Cookie Consent Banner in Vanilla JS | cookie-consent-lite</title>
+  <meta name="description" content="Free, open-source cookie consent banner in vanilla JavaScript. Blocks analytics and marketing scripts until consent. No dependencies, Urdu included.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="cookie-consent-lite">
-  <meta property="og:title" content="cookie-consent-lite: a lightweight, accessible cookie consent banner">
+  <meta property="og:title" content="Cookie Consent Banner in Vanilla JS | cookie-consent-lite">
   <meta property="og:description" content="Categories, versioned consent, script blocking until consent, events and i18n (English and Urdu). No dependencies, under 7 kB gzip.">
   <meta property="og:url" content="https://asimcreative.github.io/cookie-consent-lite/">
   <meta property="og:image" content="https://asimcreative.github.io/cookie-consent-lite/demo/og.png">
@@ -22,20 +22,47 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="cookie-consent-lite: cookie consent banner with category switches">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="cookie-consent-lite: a lightweight, accessible cookie consent banner">
+  <meta name="twitter:title" content="Cookie Consent Banner in Vanilla JS | cookie-consent-lite">
   <meta name="twitter:description" content="Categories, versioned consent, script blocking until consent, events and i18n (English and Urdu). No dependencies, under 7 kB gzip.">
   <meta name="twitter:image" content="https://asimcreative.github.io/cookie-consent-lite/demo/og.png">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "cookie-consent-lite",
-    "description": "Lightweight, dependency-free cookie consent banner and preferences dialog with script blocking and i18n.",
-    "codeRepository": "https://github.com/asimcreative/cookie-consent-lite",
-    "programmingLanguage": "JavaScript",
-    "license": "https://opensource.org/licenses/MIT",
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "cookie-consent-lite",
+        "alternateName": "Cookie consent banner in vanilla JavaScript",
+        "url": "https://asimcreative.github.io/cookie-consent-lite/",
+        "description": "Free, open-source cookie consent banner and preferences dialog in vanilla JavaScript. Blocks analytics and marketing scripts until consent, stores a versioned choice in a first-party cookie or localStorage, and ships English and Urdu text. No dependencies, under 7 kB min+gzip.",
+        "codeRepository": "https://github.com/asimcreative/cookie-consent-lite",
+        "programmingLanguage": "JavaScript",
+        "runtimePlatform": "Web browser",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://asimcreative.github.io/cookie-consent-lite/demo/og.png",
+        "author": {
+          "@type": "Person",
+          "name": "Muhammad Asim Saleem",
+          "url": "https://www.asimsaleem.dev",
+          "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Is cookie-consent-lite free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is open source under the MIT licence, so you can use it on personal and commercial sites for free. The source is on GitHub."}},
+          {"@type": "Question", "name": "Can it block Google Analytics until the visitor consents?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give the analytics script type=\"text/plain\" and data-consent=\"analytics\" and it only runs after the analytics category is allowed. The onConsent callback can also send Google Consent Mode updates."}},
+          {"@type": "Question", "name": "Does it make my website GDPR compliant?", "acceptedAnswer": {"@type": "Answer", "text": "No library can do that on its own. It helps you ask for and respect consent, but compliance also depends on what you collect, the text you show and your privacy policy, so check with a qualified lawyer."}},
+          {"@type": "Question", "name": "How big is it, and does it need jQuery or other libraries?", "acceptedAnswer": {"@type": "Answer", "text": "It has no dependencies. The minified build, with styles and English text included, is under 7 kB min+gzip, and a test fails if a build goes over that budget."}},
+          {"@type": "Question", "name": "Where is the visitor's choice stored?", "acceptedAnswer": {"@type": "Answer", "text": "In a first-party cookie (default name ccl_consent, kept for 182 days), in localStorage or in both, together with a version number. Nothing is sent to any server."}},
+          {"@type": "Question", "name": "Can I translate the banner, for example into Urdu?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. English is built in, Urdu ships in locales/ur.json and switches the layout to right to left, and you can pass your own strings for any other language."}}
+        ]
+      }
+    ]
   }
   </script>
 
@@ -113,8 +140,8 @@
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow"><b>v1.0.1</b> zero dependencies, MIT</span>
-        <h1>Cookie consent,<br><span>without the weight</span></h1>
-        <p class="lead">A banner and preferences dialog that blocks analytics and marketing scripts until visitors say yes. Versioned consent, events, English and Urdu, fully keyboard and screen reader friendly, under 7 kB gzip.</p>
+        <h1>Cookie consent banner<br><span>in vanilla JavaScript</span></h1>
+        <p class="lead">cookie-consent-lite is a free, open-source cookie consent banner and preferences dialog for websites that blocks analytics and marketing scripts until visitors say yes. Versioned consent, events, English and Urdu, fully keyboard and screen reader friendly, no dependencies and under 7 kB gzip.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" type="button" id="hero-reset">Show the banner again</button>
           <button class="btn" type="button" data-ccl-open>Open preferences</button>
@@ -139,7 +166,7 @@
           <h2 id="live-title">Try it live</h2>
           <p>This page has three blocked scripts and one blocked embed. Make a choice in the banner and watch them load. Your choice is stored in a cookie named <code>ccl_demo</code> on this page only.</p>
         </div>
-        <div class="grid grid-2">
+        <div class="grid grid-4">
           <div class="card">
             <h3>Current consent</h3>
             <p>Updated from the <code>onConsent</code> callback.</p>
@@ -203,7 +230,7 @@
     <section aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-head"><h2 id="features-title">What you get</h2></div>
-        <div class="grid grid-3">
+        <div class="grid grid-6">
           <div class="card feature"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><h3>Script blocking</h3><p>Give a script <code>type="text/plain"</code> and <code>data-consent="analytics"</code> and it runs only after consent. Embeds use <code>data-src</code>.</p></div>
           <div class="card feature"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><h3>Categories and versions</h3><p>Necessary, analytics, marketing or your own. Bump the version to ask again, with earlier choices pre-filled.</p></div>
           <div class="card feature"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><h3>Events</h3><p><code>onConsent</code>, <code>onFirstConsent</code>, <code>onChange</code>, per-category hooks and <code>ccl:*</code> DOM events.</p></div>
@@ -220,8 +247,7 @@
           <h2 id="usage-title">Usage</h2>
           <p>Mark the scripts that need consent, then start the banner.</p>
         </div>
-        <div class="examples">
-          <div class="grid grid-2">
+        <div class="grid grid-code">
             <div class="code">
               <div class="code-head"><span>1. Block scripts in your HTML</span><button class="btn btn-sm copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="label-text">Copy</span></button></div>
 <pre><code data-lang="html">&lt;script type="text/plain" data-consent="analytics"
@@ -251,8 +277,6 @@ const consent = createConsent({
 
 consent.allowed('marketing'); // true or false</code></pre>
             </div>
-          </div>
-          <div class="grid grid-2">
             <div class="code">
               <div class="code-head"><span>Script tag (CDN)</span><button class="btn btn-sm copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="label-text">Copy</span></button></div>
 <pre><code data-lang="html">&lt;script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.1/dist/cookie-consent-lite.min.js"&gt;&lt;/script&gt;
@@ -270,8 +294,6 @@ const consent = createConsent({
 });
 consent.setLanguage('en');</code></pre>
             </div>
-          </div>
-          <div class="grid grid-2">
             <div class="code">
               <div class="code-head"><span>Custom categories and hooks</span><button class="btn btn-sm copy" type="button" data-copy><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="label-text">Copy</span></button></div>
 <pre><code data-lang="js">createConsent({
@@ -298,15 +320,14 @@ document.addEventListener('ccl:consent', (e) =&gt; {
   console.log(e.detail.categories);
 });</code></pre>
             </div>
-          </div>
         </div>
       </div>
     </section>
 
     <section aria-labelledby="a11y-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="a11y-title">Accessibility</h2></div>
+      <div class="wrap grid grid-2">
         <div class="card">
+          <h2 id="a11y-title" class="card-title">Accessibility</h2>
           <ul class="list">
             <li><strong>First in the page.</strong> The banner is the first element in <code>&lt;body&gt;</code>, a labelled, non-modal dialog that does not steal focus.</li>
             <li><strong>A real modal.</strong> The preferences dialog traps Tab, closes with Escape and returns focus to whatever opened it.</li>
@@ -314,14 +335,24 @@ document.addEventListener('ccl:consent', (e) =&gt; {
             <li><strong>Comfortable.</strong> Reduced motion and Windows high contrast are respected, and the layout works on small screens.</li>
           </ul>
         </div>
+        <div class="card note">
+          <h2 id="legal-title" class="card-title">A tool, not legal advice</h2>
+          <p>cookie-consent-lite helps you ask for and respect consent. Whether your site complies with the GDPR, ePrivacy rules or any other law depends on what you collect, the wording you use and how your third-party services are set up. Please check with a qualified lawyer.</p>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="legal-title">
+    <section id="faq" aria-labelledby="faq-title">
       <div class="wrap">
-        <div class="card note">
-          <h3 id="legal-title">A tool, not legal advice</h3>
-          <p>cookie-consent-lite helps you ask for and respect consent. Whether your site complies with the GDPR, ePrivacy rules or any other law depends on what you collect, the wording you use and how your third-party services are set up. Please check with a qualified lawyer.</p>
+        <div class="section-head"><h2 id="faq-title">About this library and FAQ</h2></div>
+        <p class="about">cookie-consent-lite is a small, MIT-licensed JavaScript library by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> that shows a cookie banner and a preferences dialog, stores the visitor's choice with a version in a first-party cookie or localStorage, and keeps scripts and embeds blocked until their category is allowed. It has no dependencies, makes no network requests and works from npm, a CDN script tag or a copy of <code>dist/</code>.</p>
+        <div class="grid grid-3">
+          <div class="card faq"><h3>Is cookie-consent-lite free?</h3><p>Yes. It is open source under the MIT licence, so you can use it on personal and commercial sites for free. The source is on GitHub.</p></div>
+          <div class="card faq"><h3>Can it block Google Analytics until the visitor consents?</h3><p>Yes. Give the analytics script <code>type="text/plain"</code> and <code>data-consent="analytics"</code> and it only runs after the analytics category is allowed. The <code>onConsent</code> callback can also send Google Consent Mode updates.</p></div>
+          <div class="card faq"><h3>Does it make my website GDPR compliant?</h3><p>No library can do that on its own. It helps you ask for and respect consent, but compliance also depends on what you collect, the text you show and your privacy policy, so check with a qualified lawyer.</p></div>
+          <div class="card faq"><h3>How big is it, and does it need jQuery or other libraries?</h3><p>It has no dependencies. The minified build, with styles and English text included, is under 7 kB min+gzip, and a test fails if a build goes over that budget.</p></div>
+          <div class="card faq"><h3>Where is the visitor's choice stored?</h3><p>In a first-party cookie (default name <code>ccl_consent</code>, kept for 182 days), in localStorage or in both, together with a version number. Nothing is sent to any server.</p></div>
+          <div class="card faq"><h3>Can I translate the banner, for example into Urdu?</h3><p>Yes. English is built in, Urdu ships in <code>locales/ur.json</code> and switches the layout to right to left, and you can pass your own strings for any other language.</p></div>
         </div>
       </div>
     </section>
