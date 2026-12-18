@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A consent cookie with a broken percent-escape (for example `%E0%A4%A`, written by another script or edited by hand) made `createConsent()` throw `URIError: URI malformed`, so the banner never appeared. Such a cookie now reads as no consent, and `both` storage falls back to localStorage.
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixed

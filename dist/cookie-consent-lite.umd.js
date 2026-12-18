@@ -152,7 +152,12 @@ html.ccl-lock{overflow:hidden}
     const parts = document.cookie ? document.cookie.split("; ") : [];
     for (const part of parts) {
       const eq = part.indexOf("=");
-      if (part.slice(0, eq) === name) return decodeURIComponent(part.slice(eq + 1));
+      if (eq < 0 || part.slice(0, eq) !== name) continue;
+      try {
+        return decodeURIComponent(part.slice(eq + 1));
+      } catch (e) {
+        return null;
+      }
     }
     return null;
   }
