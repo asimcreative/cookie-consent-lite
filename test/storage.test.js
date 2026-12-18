@@ -54,3 +54,12 @@ test('ignores malformed values', () => {
   document.cookie = 'ccl_consent=' + encodeURIComponent('{"version":1}') + '; Path=/';
   assert.equal(readConsent(opts()), null);
 });
+
+test('a cookie with a broken percent-escape reads as no consent instead of throwing', () => {
+  document.cookie = 'ccl_consent=%E0%A4%A; Path=/';
+  assert.equal(readConsent(opts()), null);
+  // Falls back to localStorage in both mode.
+  const o = opts({ type: 'both' });
+  window.localStorage.setItem('ccl_consent', JSON.stringify({ ...record, expires: Date.now() + 60000 }));
+  assert.deepEqual(readConsent(o), record);
+});
