@@ -223,7 +223,7 @@ export function createConsent(options) {
       h('div', { class: 'ccl-text' }, [h('h2', { class: 'ccl-title', id: prefix + '-title', text: t('title') }), desc]),
       h('div', { class: 'ccl-actions' }, [
         button('rejectAll', rejectAll, true),
-        button('preferences', () => showPreferences()),
+        button('preferences', (e) => openPreferences(e.currentTarget)),
         button('acceptAll', acceptAll, true),
       ]),
     ]);
@@ -317,17 +317,23 @@ export function createConsent(options) {
 
   // Switches start from the saved choice, then an older saved choice, then
   // each category's `enabled` default (off unless you say otherwise).
-  function showPreferences() {
+  function openPreferences(opener) {
     const { overlay, modal } = build();
     const base = record || (earlier && earlier.categories) || {};
     switches().forEach((input) => {
       const key = input.getAttribute('data-category');
       input.checked = cats[key].required || (key in base ? base[key] === true : cats[key].enabled === true);
     });
-    if (overlay.hidden) returnFocus = document.activeElement;
+    // Safari does not focus a clicked link or button, so activeElement alone
+    // would send focus to <body> when the dialog closes.
+    if (overlay.hidden) returnFocus = opener || document.activeElement;
     overlay.hidden = false;
     document.documentElement.classList.add('ccl-lock');
     modal.focus();
+  }
+
+  function showPreferences() {
+    openPreferences();
   }
 
   function hidePreferences() {
@@ -395,7 +401,7 @@ export function createConsent(options) {
     const link = cfg.openSelector && e.target.closest && e.target.closest(cfg.openSelector);
     if (!link) return;
     e.preventDefault();
-    showPreferences();
+    openPreferences(link);
   }
   document.addEventListener('click', onClick);
 

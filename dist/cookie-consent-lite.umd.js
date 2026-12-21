@@ -432,7 +432,7 @@ html.ccl-lock{overflow:hidden}
         h("div", { class: "ccl-text" }, [h("h2", { class: "ccl-title", id: prefix + "-title", text: t("title") }), desc]),
         h("div", { class: "ccl-actions" }, [
           button("rejectAll", rejectAll, true),
-          button("preferences", () => showPreferences()),
+          button("preferences", (e) => openPreferences(e.currentTarget)),
           button("acceptAll", acceptAll, true)
         ])
       ]);
@@ -519,17 +519,20 @@ html.ccl-lock{overflow:hidden}
         first.focus();
       }
     }
-    function showPreferences() {
+    function openPreferences(opener) {
       const { overlay, modal } = build();
       const base = record || earlier && earlier.categories || {};
       switches().forEach((input) => {
         const key = input.getAttribute("data-category");
         input.checked = cats[key].required || (key in base ? base[key] === true : cats[key].enabled === true);
       });
-      if (overlay.hidden) returnFocus = document.activeElement;
+      if (overlay.hidden) returnFocus = opener || document.activeElement;
       overlay.hidden = false;
       document.documentElement.classList.add("ccl-lock");
       modal.focus();
+    }
+    function showPreferences() {
+      openPreferences();
     }
     function hidePreferences() {
       if (!ui || ui.overlay.hidden) return;
@@ -583,7 +586,7 @@ html.ccl-lock{overflow:hidden}
       const link = cfg.openSelector && e.target.closest && e.target.closest(cfg.openSelector);
       if (!link) return;
       e.preventDefault();
-      showPreferences();
+      openPreferences(link);
     }
     document.addEventListener("click", onClick);
     function destroy() {

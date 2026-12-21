@@ -188,6 +188,26 @@ test('a [data-ccl-open] link reopens preferences after consent', () => {
   assert.equal(document.activeElement, link);
 });
 
+// Safari does not focus links and buttons on a mouse click. jsdom behaves the
+// same way for click(), so document.activeElement is <body> here.
+test('focus goes back to the opener even when the click did not focus it', () => {
+  make();
+  cc.showPreferences();
+  assert.equal(document.activeElement, $('.ccl-modal'));
+  click('.ccl-x');
+  document.activeElement.blur();
+
+  click('.ccl-banner [data-ccl="preferences"]');
+  key($('.ccl-modal'), 'Escape');
+  assert.equal(document.activeElement, $('.ccl-banner [data-ccl="preferences"]'));
+
+  cc.rejectAll();
+  document.activeElement.blur();
+  click('#settings');
+  click('.ccl-x');
+  assert.equal(document.activeElement, $('#settings'));
+});
+
 test('events: firstConsent, consent and change with the changed categories', () => {
   const onFirstConsent = mock.fn();
   const onChange = mock.fn();
