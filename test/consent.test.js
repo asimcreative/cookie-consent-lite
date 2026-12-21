@@ -322,6 +322,36 @@ test('reset forgets the choice and shows the banner again', () => {
   assert.equal(banner().hidden, false);
 });
 
+test('refusing after reset() still revokes what already ran on this page', () => {
+  const onAccept = mock.fn();
+  const onRevoke = mock.fn();
+  const onChange = mock.fn();
+  make({ onChange, categories: { analytics: { onAccept, onRevoke }, marketing: {} } });
+  cc.acceptAll();
+  cc.reset();
+  assert.equal(onRevoke.mock.callCount(), 0, 'nothing refused yet');
+  cc.rejectAll();
+  assert.equal(onRevoke.mock.callCount(), 1);
+  assert.equal(onChange.mock.callCount(), 0, 'a first choice is not a change');
+  cc.acceptAll();
+  assert.equal(onAccept.mock.callCount(), 2, 'accepting again starts it again');
+});
+
+test('reloadOnRevoke also reloads when the refusal follows reset()', () => {
+  make({ reloadOnRevoke: true });
+  cc.acceptAll();
+  cc.reset();
+  let reloaded = false;
+  const orig = console.error;
+  console.error = () => { reloaded = true; };
+  try {
+    cc.rejectAll();
+  } finally {
+    console.error = orig;
+  }
+  assert.equal(reloaded, true);
+});
+
 test('reloadOnRevoke reloads when a granted category is switched off', () => {
   make({ reloadOnRevoke: true });
   cc.acceptAll();

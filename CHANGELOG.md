@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - A consent cookie with a broken percent-escape (for example `%E0%A4%A`, written by another script or edited by hand) made `createConsent()` throw `URIError: URI malformed`, so the banner never appeared. Such a cookie now reads as no consent, and `both` storage falls back to localStorage.
+- Refusing a category after `reset()` now runs its `onRevoke` hook and honours `reloadOnRevoke` when the category had been accepted earlier on the same page. `reset()` dropped the earlier choice, so scripts that were already running were never revoked, and `onAccept` did not run again if the visitor accepted once more.
 
 ## 1.0.1 - 2026-12-16
 
