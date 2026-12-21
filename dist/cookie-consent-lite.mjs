@@ -1,4 +1,4 @@
-/*! cookie-consent-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
+/*! cookie-consent-lite v1.0.2 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
 // src/styles.js
 var dark = "--ccl-bg:#121a24;--ccl-fg:#eef2f7;--ccl-muted:#a3adbd;--ccl-border:rgba(255,255,255,.12);--ccl-accent:#4ade80;--ccl-on-accent:#06240f;--ccl-btn:#1e2835;--ccl-switch-off:#3a4656;--ccl-focus:#93c5fd;--ccl-shadow:0 18px 48px -16px rgba(0,0,0,.8);--ccl-overlay:rgba(0,0,0,.6);color-scheme:dark";
 var css = `

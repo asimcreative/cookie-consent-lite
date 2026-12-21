@@ -17,7 +17,7 @@ Visitors choose categories (necessary, analytics, marketing or your own), the ch
 ```html
 <script type="text/plain" data-consent="analytics" src="https://example.com/analytics.js"></script>
 
-<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.1/dist/cookie-consent-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.2/dist/cookie-consent-lite.min.js"></script>
 <script>
   CookieConsentLite.init({ policyUrl: '/privacy' });
 </script>
@@ -58,7 +58,7 @@ const consent = createConsent({ policyUrl: '/privacy' });
 ### Script tag
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.1/dist/cookie-consent-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/asimcreative/cookie-consent-lite@v1.0.2/dist/cookie-consent-lite.min.js"></script>
 <script>
   const consent = CookieConsentLite.init({ policyUrl: '/privacy' });
 </script>
