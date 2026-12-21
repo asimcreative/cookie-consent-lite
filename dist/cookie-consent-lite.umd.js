@@ -1,4 +1,4 @@
-/*! cookie-consent-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
+/*! cookie-consent-lite v1.0.2 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
 (function (root, factory) {
   if (typeof exports === 'object' && typeof module !== 'undefined') module.exports = factory();
   else if (typeof define === 'function' && define.amd) define(factory);

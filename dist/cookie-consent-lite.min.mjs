@@ -1,4 +1,4 @@
-/*! cookie-consent-lite v1.0.1 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
+/*! cookie-consent-lite v1.0.2 | MIT License | (c) 2026 Muhammad Asim Saleem | https://github.com/asimcreative/cookie-consent-lite */
 var W="--ccl-bg:#121a24;--ccl-fg:#eef2f7;--ccl-muted:#a3adbd;--ccl-border:rgba(255,255,255,.12);--ccl-accent:#4ade80;--ccl-on-accent:#06240f;--ccl-btn:#1e2835;--ccl-switch-off:#3a4656;--ccl-focus:#93c5fd;--ccl-shadow:0 18px 48px -16px rgba(0,0,0,.8);--ccl-overlay:rgba(0,0,0,.6);color-scheme:dark",X=`
 .ccl{--ccl-bg:#fff;--ccl-fg:#111827;--ccl-muted:#4b5563;--ccl-border:rgba(17,24,39,.14);--ccl-accent:#15803d;--ccl-on-accent:#fff;--ccl-btn:#f3f4f6;--ccl-switch-off:#9ca3af;--ccl-focus:#2563eb;--ccl-radius:14px;--ccl-shadow:0 18px 48px -16px rgba(17,24,39,.35);--ccl-overlay:rgba(17,24,39,.5);--ccl-z:2147483000;--ccl-width:420px;font-family:var(--ccl-font,inherit);font-size:var(--ccl-font-size,15px);line-height:1.5;color:var(--ccl-fg)}
 .ccl[data-theme=dark]{${W}}
