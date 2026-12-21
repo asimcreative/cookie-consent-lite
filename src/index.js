@@ -174,18 +174,18 @@ export function createConsent(options) {
       .map((key) => ({ category: key, granted: record[key] }));
     if (!previous) emit('firstConsent', get());
     emit('consent', get());
-    if (previous && changed.length) {
-      changed.forEach((c) => {
-        if (!c.granted) {
-          accepted[c.category] = false;
-          if (typeof cats[c.category].onRevoke === 'function') cats[c.category].onRevoke();
-        }
-      });
-      emit('change', get(), changed);
-      // Scripts that already ran cannot be unloaded; a reload is the only
-      // way to be sure a revoked category stops working on this page.
-      if (cfg.reloadOnRevoke && changed.some((c) => !c.granted)) window.location.reload();
-    }
+    // After reset() there is no previous choice, but a category that was
+    // accepted earlier on this page has still run and must be revoked.
+    const revoked = Object.keys(record)
+      .filter((key) => !record[key] && (accepted[key] || (previous && previous[key])));
+    revoked.forEach((key) => {
+      accepted[key] = false;
+      if (typeof cats[key].onRevoke === 'function') cats[key].onRevoke();
+    });
+    if (previous && changed.length) emit('change', get(), changed);
+    // Scripts that already ran cannot be unloaded; a reload is the only
+    // way to be sure a revoked category stops working on this page.
+    if (cfg.reloadOnRevoke && revoked.length) window.location.reload();
     return get();
   }
 

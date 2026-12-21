@@ -363,16 +363,13 @@ function createConsent(options) {
     const changed = Object.keys(record).filter((key) => !previous || previous[key] !== record[key]).map((key) => ({ category: key, granted: record[key] }));
     if (!previous) emit("firstConsent", get());
     emit("consent", get());
-    if (previous && changed.length) {
-      changed.forEach((c) => {
-        if (!c.granted) {
-          accepted[c.category] = false;
-          if (typeof cats[c.category].onRevoke === "function") cats[c.category].onRevoke();
-        }
-      });
-      emit("change", get(), changed);
-      if (cfg.reloadOnRevoke && changed.some((c) => !c.granted)) window.location.reload();
-    }
+    const revoked = Object.keys(record).filter((key) => !record[key] && (accepted[key] || previous && previous[key]));
+    revoked.forEach((key) => {
+      accepted[key] = false;
+      if (typeof cats[key].onRevoke === "function") cats[key].onRevoke();
+    });
+    if (previous && changed.length) emit("change", get(), changed);
+    if (cfg.reloadOnRevoke && revoked.length) window.location.reload();
     return get();
   }
   function acceptAll() {
