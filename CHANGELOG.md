@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## 1.0.2 - 2026-12-21
 
+Published to npm as `@asimcreative/cookie-consent-lite`.
+
 ### Fixed
 
 - A consent cookie with a broken percent-escape (for example `%E0%A4%A`, written by another script or edited by hand) made `createConsent()` throw `URIError: URI malformed`, so the banner never appeared. Such a cookie now reads as no consent, and `both` storage falls back to localStorage.
