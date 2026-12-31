@@ -24,7 +24,8 @@
     "types",
     "locales",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "sideEffects": false,
   "scripts": {
@@ -43,7 +44,10 @@
     "accessible",
     "urdu"
   ],
-  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "author": {
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev"
+  },
   "license": "MIT",
   "homepage": "https://asimcreative.github.io/cookie-consent-lite/",
   "repository": {
